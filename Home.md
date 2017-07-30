@@ -36,6 +36,6 @@ Worked great, and the large files were removed.
 
 Unbelievably, the push still failed with another error: error: RPC failed; curl 56 OpenSSL SSL_read: SSL_ERROR_SYSCALL, errno 104 fatal: The remote end hung up unexpectedly
 
-This I fixed by directly modifying the .git config file - postBuffer = 999999999
+This I fixed by directly modifying the .git config file - `postBuffer = 999999999` 
 
 After that the push went through!
