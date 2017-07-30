@@ -15,8 +15,9 @@
 
 # Remove big files from an earlier commit:
 ref - https://czettner.com/blog/15/07/16/deleting-big-files-git-history
-
-I [this step](https://stackoverflow.com/a/23657759/6549295) to remove the file. 
+From an error on a push to the remote `remote: warning: File <path/filename> is 52.24 MB; this is larger than GitHub's recommended maximum file size of 50.00 MB
+`
+I used [this step](https://stackoverflow.com/a/23657759/6549295) to remove the file. 
 
 `git filter-branch --index-filter 'git rm -r --cached --ignore-unmatch <file/dir>' HEAD`
 
