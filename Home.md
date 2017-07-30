@@ -16,7 +16,11 @@
 # Remove big files from an earlier commit:
 ref - https://czettner.com/blog/15/07/16/deleting-big-files-git-history
 
-I [this step](https://stackoverflow.com/a/23657759/6549295) to remove the file. It worked perfectly.
+I [this step](https://stackoverflow.com/a/23657759/6549295) to remove the file. 
+
+`git filter-branch --index-filter 'git rm -r --cached --ignore-unmatch <file/dir>' HEAD`
+
+It worked perfectly.
 
 I then got an error on a second file that I needed to remove: remote: error: File <path/filename> is 109.99 MB; this exceeds GitHub's file size limit of 100.00 MB
 
@@ -24,7 +28,9 @@ I tried the same step, got an error: "A previous backup already exists in <path/
 
 From research on [this website](https://czettner.com/blog/15/07/16/deleting-big-files-git-history) 
 
-I used the command: git filter-branch --force --index-filter "git rm --cached --ignore-unmatch <path/filename>" --prune-empty --tag-name-filter cat -- --all
+I used the command: 
+
+`git filter-branch --force --index-filter "git rm --cached --ignore-unmatch <path/filename>" --prune-empty --tag-name-filter cat -- --all`
 
 Worked great, and the large files were removed.
 
