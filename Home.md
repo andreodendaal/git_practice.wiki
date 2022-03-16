@@ -13,6 +13,9 @@
 * git push -u origin master
 * git commit -am 'resolve conflicts' [merge existing files with new files from unrelated pull request]
 
+## Change user
+* git config --local credential.helper ""
+* git push origin master
 # Remove big files from an earlier commit:
 ref - https://czettner.com/blog/15/07/16/deleting-big-files-git-history
 From an error on a push to the remote:
